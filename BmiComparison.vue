@@ -88,22 +88,41 @@ export default {
         BMI: roundedBmi,
         Status: status
       })
-      
-      // ✅ Enable compare button if at least 2 results
-      if (this.computedPeople.length >= 2) {
-        this.canCompare = true
-      }
+
+      // Enable compare button only if 2+ people exist
+      this.canCompare = this.computedPeople.length >= 2
 
       // Clear inputs for next person
-      this.userInputs = {
-        Name: '',
-        Weight: '',
-        Height: '',
+      this.userInputs = { Name: '', Weight: '', Height: '' }
+    },
+
+    compareLatest() {
+      if (this.computedPeople.length < 2) {
+        console.log('⚠️ Not enough people to compare. Add at least two.')
+        return
+      }
+
+      // Get the two most recent people
+      const personA = this.computedPeople[this.computedPeople.length - 2]
+      const personB = this.computedPeople[this.computedPeople.length - 1]
+
+      console.log('📊 Comparison:')
+      console.log(`${personA.Name} (BMI: ${personA.BMI}, ${personA.Status}) vs ${personB.Name} (BMI: ${personB.BMI}, ${personB.Status})`)
+
+      if (personA.BMI > personB.BMI) {
+        console.log(`${personA.Name} has a higher BMI.`)
+      } else if (personA.BMI < personB.BMI) {
+        console.log(`${personB.Name} has a higher BMI.`)
+      } else {
+        console.log(`Both have the same BMI.`)
       }
     },
+
     ButtonIsClick(button) {
       if (button.on?.action === 'compute') {
         this.handleSubmit()
+      } else if (button.on?.action === 'compare') {
+        this.compareLatest()
       }
     },
   },
